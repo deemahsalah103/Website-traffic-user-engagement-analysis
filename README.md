@@ -147,7 +147,63 @@ All queries are in [`Data Cleaning Queries`](Data%20Cleaning%20Queries).
 | 10 | Bounce rate by landing page | Where do visitors leave immediately? |
 
 ---
+## 📊 Dashboard
 
+<img width="1141" height="642" alt="image" src="https://github.com/user-attachments/assets/a5a3834a-4c39-4b52-9572-f05365d4cd9b" />
+
+
+One interactive page built in Power BI:
+
+| Visual | Shows |
+|---|---|
+| Cards | Sessions, visitors, page views, average page views per session, returning visitors and rate, top source, top page |
+| Combo chart | Sessions and page views by country |
+| Line chart | Sessions by month |
+| Table | Sessions by traffic source |
+| Donut chart | Sessions by device type |
+| Treemap | Page views by page |
+| Map | Sessions by country |
+| Filter panel | Country, Quarter and Device Type |
+
+---
+
+## 💡 Key Results
+
+| Question | Answer |
+|---|---|
+| Sessions per day | About **3** (274 sessions over 92 days) |
+| Top traffic source | **Organic search**: 72 sessions (26.3%), then Direct: 67 (24.5%) |
+| Most viewed page | **Home page** (`/`) |
+| Average page views per session | **2.50** (685 ÷ 274) |
+| Top campaign | **brand_awareness**: 27 sessions |
+| Device share | **Mobile 59.5%**, Desktop 37.6%, Tablet 2.9% |
+| Returning visitors | **69 of 150** visitors (46%) |
+| Traffic trend | Sessions almost doubled from March to May 2025 |
+
+---
+
+## 🧮 DAX Measures
+
+```dax
+Total Sessions = COUNTROWS(sessions)
+Total Visitors = DISTINCTCOUNT(sessions[visitor_id])
+Total Pageviews = COUNTROWS(pageviews)
+Avg Pageviews/Session = DIVIDE([Total Pageviews], [Total Sessions])
+Returning Visitors = COUNTROWS(FILTER(VALUES(sessions[visitor_id]), [Total Sessions] > 1))
+Returning Visitors Rate = DIVIDE([Returning Visitors], [Total Visitors])
+```
+
+---
+
+## 🛠️ Problem We Solved
+
+The line chart first showed only one `(Blank)` point. `started_at` stores the date and the time, while `TimeTable` stores the date only, so no session matched. We added a date-only column and used it for the relationship:
+
+```dax
+Session Date = DATE(YEAR(sessions[started_at]), MONTH(sessions[started_at]), DAY(sessions[started_at]))
+```
+
+---
 ## 🛠️ Tools
 | Tool | Purpose |
 |---|---|
@@ -159,10 +215,7 @@ All queries are in [`Data Cleaning Queries`](Data%20Cleaning%20Queries).
 
 ---
 
-## 👥 Team
-- **Deemah Salah Al-Daqs** — Team Leader
-- Aisha Talal Khraisat
-- Alaa Mohammad Ismail
-- Noor Nabil Al-Natsheh
-- Yumna Mohammad Al-Kalloub
+## 👥 DONE BY
+- **Deemah Salah Al-Daqs** —
+
 
